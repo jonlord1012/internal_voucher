@@ -59,7 +59,7 @@
     },
     {
       "columns": 1,
-      "default": "Approved",
+      "default": "",
       "fieldname": "item_status",
       "fieldtype": "Select",
       "in_list_view": 1,

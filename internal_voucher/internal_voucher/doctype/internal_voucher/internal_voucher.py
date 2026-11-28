@@ -254,7 +254,17 @@ class InternalVoucher(Document):
                 debit_acc_currency != company_currency
                 or credit_acc_currency != company_currency
             ):
-                multi_currency = 1
+                # multi_currency = 1
+                frappe.throw(
+                    _(
+                        "Row #{0}: Selected accounts must use company currency ({1}). Found {2} / {3}."
+                    ).format(
+                        row.idx,
+                        company_currency,
+                        debit_acc_currency,
+                        credit_acc_currency,
+                    )
+                )
 
             debit_row = {
                 "account": row.account,
@@ -298,6 +308,7 @@ class InternalVoucher(Document):
         for je_info in linked_jes:
             if je_info.docstatus == 1:
                 je_doc = frappe.get_doc("Journal Entry", je_info.name)
+                je_doc.flags.ignore_permissions = True
                 je_doc.cancel()
             elif je_info.docstatus == 0:
                 frappe.delete_doc(

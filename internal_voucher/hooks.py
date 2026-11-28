@@ -11,7 +11,8 @@ add_to_apps_screen = [
         "name": app_name,
         "logo": "/assets/internal_voucher/images/logo_light.svg",
         "title": app_title,
-        "route": "/desk/internal-voucher",
+        # "route": "/desk/internal-voucher",
+        "route": "/app/internal-voucher",
         "has_permission": "internal_voucher.api.check_app_permission",
     }
 ]

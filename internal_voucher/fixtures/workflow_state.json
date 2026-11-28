@@ -1,38 +1,56 @@
 [
-  {
-    "doctype": "Workflow State",
-    "name": "Draft",
-    "style": "Primary",
-    "workflow_state_name": "Draft"
-  },
-  {
-    "doctype": "Workflow State",
-    "name": "Waiting Approval",
-    "style": "Warning",
-    "workflow_state_name": "Waiting Approval"
-  },
-  {
-    "doctype": "Workflow State",
-    "name": "Pending",
-    "style": "Info",
-    "workflow_state_name": "Pending"
-  },
-  {
-    "doctype": "Workflow State",
-    "name": "Approved",
-    "style": "Success",
-    "workflow_state_name": "Approved"
-  },
-  {
-    "doctype": "Workflow State",
-    "name": "Denied",
-    "style": "Danger",
-    "workflow_state_name": "Denied"
-  },
-  {
-    "doctype": "Workflow State",
-    "name": "Canceled",
-    "style": "Inverse",
-    "workflow_state_name": "Canceled"
-  }
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-11-29 02:10:22.152781",
+  "name": "Draft",
+  "style": "Primary",
+  "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-11-29 02:10:22.156647",
+  "name": "Waiting Approval",
+  "style": "Warning",
+  "workflow_state_name": "Waiting Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-11-29 02:10:22.160431",
+  "name": "Pending",
+  "style": "Info",
+  "workflow_state_name": "Pending"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-11-29 02:10:22.164299",
+  "name": "Approved",
+  "style": "Success",
+  "workflow_state_name": "Approved"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-11-29 02:10:22.168007",
+  "name": "Denied",
+  "style": "Danger",
+  "workflow_state_name": "Denied"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-11-29 02:10:22.171953",
+  "name": "Canceled",
+  "style": "Inverse",
+  "workflow_state_name": "Canceled"
+ }
 ]

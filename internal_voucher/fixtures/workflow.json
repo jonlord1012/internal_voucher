@@ -1,120 +1,181 @@
 [
-  {
-    "doctype": "Workflow",
-    "document_type": "Internal Voucher",
-    "is_active": 1,
-    "name": "Internal Voucher Approval",
-    "override_status": 0,
-    "send_email_alert": 0,
-    "states": [
-      {
-        "allow_edit": "Internal Voucher Requester",
-        "doc_status": "0",
-        "is_optional_state": 0,
-        "state": "Draft",
-        "update_field": "",
-        "update_value": ""
-      },
-      {
-        "allow_edit": "Internal Voucher Approver",
-        "doc_status": "0",
-        "is_optional_state": 0,
-        "state": "Waiting Approval",
-        "update_field": "",
-        "update_value": ""
-      },
-      {
-        "allow_edit": "Internal Voucher Approver",
-        "doc_status": "0",
-        "is_optional_state": 0,
-        "state": "Pending",
-        "update_field": "",
-        "update_value": ""
-      },
-      {
-        "allow_edit": "Internal Voucher Approver",
-        "doc_status": "1",
-        "is_optional_state": 0,
-        "state": "Approved",
-        "update_field": "",
-        "update_value": ""
-      },
-      {
-        "allow_edit": "System Manager",
-        "doc_status": "0",
-        "is_optional_state": 0,
-        "state": "Denied",
-        "update_field": "",
-        "update_value": ""
-      },
-      {
-        "allow_edit": "Internal Voucher Approver",
-        "doc_status": "2",
-        "is_optional_state": 0,
-        "state": "Canceled",
-        "update_field": "",
-        "update_value": ""
-      }
-    ],
-    "transitions": [
-      {
-        "action": "Submit for Approval",
-        "allow_self_approval": 1,
-        "allowed": "Internal Voucher Requester",
-        "condition": "",
-        "next_state": "Waiting Approval",
-        "state": "Draft"
-      },
-      {
-        "action": "Approve",
-        "allow_self_approval": 1,
-        "allowed": "Internal Voucher Approver",
-        "condition": "",
-        "next_state": "Approved",
-        "state": "Waiting Approval"
-      },
-      {
-        "action": "Mark Pending",
-        "allow_self_approval": 1,
-        "allowed": "Internal Voucher Approver",
-        "condition": "",
-        "next_state": "Pending",
-        "state": "Waiting Approval"
-      },
-      {
-        "action": "Deny",
-        "allow_self_approval": 1,
-        "allowed": "Internal Voucher Approver",
-        "condition": "",
-        "next_state": "Denied",
-        "state": "Waiting Approval"
-      },
-      {
-        "action": "Approve",
-        "allow_self_approval": 1,
-        "allowed": "Internal Voucher Approver",
-        "condition": "",
-        "next_state": "Approved",
-        "state": "Pending"
-      },
-      {
-        "action": "Deny",
-        "allow_self_approval": 1,
-        "allowed": "Internal Voucher Approver",
-        "condition": "",
-        "next_state": "Denied",
-        "state": "Pending"
-      },
-      {
-        "action": "Cancel",
-        "allow_self_approval": 1,
-        "allowed": "Internal Voucher Approver",
-        "condition": "",
-        "next_state": "Canceled",
-        "state": "Approved"
-      }
-    ],
-    "workflow_name": "Internal Voucher Approval",
-    "workflow_state_field": "workflow_state"
-  }
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
+  "document_type": "Internal Voucher",
+  "enable_action_confirmation": 0,
+  "is_active": 1,
+  "modified": "2026-11-29 02:10:22.084486",
+  "name": "Internal Voucher Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Internal Voucher Requester",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 0,
+    "state": "Draft",
+    "update_field": "",
+    "update_value": "",
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Internal Voucher Approver",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 0,
+    "state": "Waiting Approval",
+    "update_field": "",
+    "update_value": "",
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Internal Voucher Approver",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 0,
+    "state": "Pending",
+    "update_field": "",
+    "update_value": "",
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Internal Voucher Approver",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 0,
+    "state": "Approved",
+    "update_field": "",
+    "update_value": "",
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "System Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 0,
+    "state": "Denied",
+    "update_field": "",
+    "update_value": "",
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Internal Voucher Approver",
+    "avoid_status_override": 0,
+    "doc_status": "2",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 0,
+    "state": "Canceled",
+    "update_field": "",
+    "update_value": "",
+    "workflow_builder_id": null
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Submit for Approval",
+    "allow_self_approval": 1,
+    "allowed": "Internal Voucher Requester",
+    "condition": "",
+    "next_state": "Waiting Approval",
+    "send_email_to_creator": 0,
+    "state": "Draft",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "Internal Voucher Approver",
+    "condition": "",
+    "next_state": "Approved",
+    "send_email_to_creator": 0,
+    "state": "Waiting Approval",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Mark Pending",
+    "allow_self_approval": 1,
+    "allowed": "Internal Voucher Approver",
+    "condition": "",
+    "next_state": "Pending",
+    "send_email_to_creator": 0,
+    "state": "Waiting Approval",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Deny",
+    "allow_self_approval": 1,
+    "allowed": "Internal Voucher Approver",
+    "condition": "",
+    "next_state": "Denied",
+    "send_email_to_creator": 0,
+    "state": "Waiting Approval",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "Internal Voucher Approver",
+    "condition": "",
+    "next_state": "Approved",
+    "send_email_to_creator": 0,
+    "state": "Pending",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Deny",
+    "allow_self_approval": 1,
+    "allowed": "Internal Voucher Approver",
+    "condition": "",
+    "next_state": "Denied",
+    "send_email_to_creator": 0,
+    "state": "Pending",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Cancel",
+    "allow_self_approval": 1,
+    "allowed": "Internal Voucher Approver",
+    "condition": "",
+    "next_state": "Canceled",
+    "send_email_to_creator": 0,
+    "state": "Approved",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   }
+  ],
+  "workflow_data": null,
+  "workflow_name": "Internal Voucher Approval",
+  "workflow_state_field": "workflow_state"
+ }
 ]

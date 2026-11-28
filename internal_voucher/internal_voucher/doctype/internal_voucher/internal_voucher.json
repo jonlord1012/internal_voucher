@@ -32,6 +32,8 @@
     "col_break_totals",
     "total_allocated_idr",
     "amended_from",
+    "signature_section",
+    "signature_box",
     "connections_tab"
   ],
   "fields": [
@@ -51,7 +53,8 @@
       "label": "Series",
       "options": "VR-.{voucher_group}.-.YYYY.-.#####",
       "read_only": 1,
-      "reqd": 1
+      "reqd": 1,
+      "print_hide": 1
     },
     {
       "fieldname": "purpose",
@@ -69,7 +72,8 @@
       "label": "Request By",
       "options": "User",
       "read_only": 1,
-      "reqd": 1
+      "reqd": 1,
+      "print_hide": 1
     },
     {
       "fetch_from": "request_by.full_name",
@@ -92,7 +96,8 @@
       "hidden": 1,
       "label": "Internal Voucher Settings",
       "options": "Internal Voucher Settings",
-      "read_only": 1
+      "read_only": 1,
+      "print_hide": 1
     },
     {
       "fieldname": "company",
@@ -109,7 +114,8 @@
       "hidden": 1,
       "label": "Base Currency",
       "options": "Currency",
-      "read_only": 1
+      "read_only": 1,
+      "print_hide": 1
     },
     {
       "fieldname": "description",
@@ -232,6 +238,17 @@
       "fieldtype": "Tab Break",
       "label": "Connections",
       "show_dashboard": 1
+    },
+    {
+      "fieldname": "signature_section",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "signature_box",
+      "fieldtype": "HTML",
+      "label": "Signatures",
+      "options": "<style>\n  .std-sign-grid { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 24px; font-size: 11px; }\n  .std-sign-grid td { border: 1px solid #000000; height: 78px; vertical-align: top; text-align: center; padding: 6px 4px; }\n</style>\n<table class=\"std-sign-grid\">\n  <tr>\n    <td>Managing Director</td>\n    <td>Division Manager</td>\n    <td>Applicant</td>\n  </tr>\n  <tr>\n    <td>Finance</td>\n    <td>Accounting</td>\n    <td>Recorded By</td>\n  </tr>\n</table>",
+      "print_hide": 0
     }
   ],
   "index_web_pages_for_search": 1,
@@ -325,5 +342,6 @@
   "sort_order": "DESC",
   "states": [],
   "title_field": "purpose",
-  "track_changes": 1
+  "track_changes": 1,
+  "default_print_format": "Default Internal Voucher"
 }

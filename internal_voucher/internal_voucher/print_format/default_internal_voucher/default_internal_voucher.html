@@ -1,0 +1,267 @@
+<style>
+  .vcr-page {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: #000000;
+    line-height: 1.35;
+  }
+  .vcr-header-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+  }
+  .vcr-header-table td {
+    vertical-align: top;
+    padding: 1px 2px;
+  }
+  .vcr-title {
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .vcr-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 3px;
+  }
+  .vcr-urgent {
+    display: inline-block;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .vcr-meta-right {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .vcr-meta-right td {
+    padding: 1px 2px;
+    white-space: nowrap;
+  }
+  .vcr-meta-left {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .vcr-meta-left td {
+    padding: 1.5px 2px;
+    vertical-align: top;
+  }
+  .vcr-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    margin-bottom: 14px;
+    font-size: 11px;
+  }
+  .vcr-grid th,
+  .vcr-grid td {
+    border: 1px solid #000000;
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+  .vcr-grid th {
+    font-weight: 700;
+    text-align: center;
+    background-color: #ffffff;
+  }
+  .vcr-num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .vcr-center {
+    text-align: center;
+  }
+  .vcr-bottom {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    page-break-inside: avoid;
+  }
+  .vcr-sign-box {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
+  }
+  .vcr-sign-box td {
+    border: 1px solid #000000;
+    height: 76px;
+    vertical-align: top;
+    text-align: center;
+    padding: 5px 4px;
+  }
+  .vcr-sign-name {
+    margin-top: 42px;
+    font-size: 10px;
+  }
+  .vcr-received {
+    width: 100%;
+    height: 152px;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+</style>
+
+{% set approved_by_name = frappe.db.get_value("User", doc.approved_by, "full_name") if doc.approved_by else "" %}
+{% set is_foreign = doc.currency and doc.currency != "IDR" %}
+
+<div class="vcr-page">
+  <table class="vcr-header-table">
+    <tr>
+      <td style="width: 34%; vertical-align: bottom;">
+        <table class="vcr-meta-left">
+          <tr>
+            <td style="width: 34%; font-weight: 700;">Requested By</td>
+            <td style="width: 4%;">:</td>
+            <td>{{ doc.request_by_name or doc.request_by }}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Description</td>
+            <td>:</td>
+            <td>{{ doc.description }}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Total Approved</td>
+            <td>:</td>
+            <td>{{ doc.get_formatted("total_allocated_idr") }}</td>
+          </tr>
+        </table>
+      </td>
+      <td style="width: 36%; vertical-align: top;">
+        <div class="vcr-title">
+          Internal Voucher
+          {% if doc.is_urgent %}
+            <span class="vcr-urgent">URGENT</span>
+          {% endif %}
+        </div>
+        <div class="vcr-sub">{{ doc.company }}</div>
+        <div class="vcr-sub">{{ doc.purpose }} - {{ doc.voucher_group }}</div>
+      </td>
+      <td style="width: 30%; vertical-align: top;">
+        <table class="vcr-meta-right">
+          <tr>
+            <td style="width: 44%;">Date</td>
+            <td style="width: 4%;">:</td>
+            <td style="text-align: right;">{{ doc.get_formatted("request_date") }}</td>
+          </tr>
+          <tr>
+            <td>No. Voucher</td>
+            <td>:</td>
+            <td style="text-align: right;">{{ doc.name }}</td>
+          </tr>
+          <tr>
+            <td>Needed Date</td>
+            <td>:</td>
+            <td style="text-align: right;">{{ doc.get_formatted("needed_date") }}</td>
+          </tr>
+          <tr>
+            <td>Currency</td>
+            <td>:</td>
+            <td style="text-align: right;">{{ doc.currency }}</td>
+          </tr>
+          <tr>
+            <td>Kurs</td>
+            <td>:</td>
+            <td style="text-align: right;">{{ doc.get_formatted("exchange_rate") }}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <table class="vcr-grid">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Account.No</th>
+        <th style="width: {{ '31%' if is_foreign else '41%' }};">Description</th>
+        <th style="width: 9%;">Dept</th>
+        <th style="width: 10%;">Status</th>
+        {% if is_foreign %}
+          <th style="width: 11%;">Amount ({{ doc.currency }})</th>
+        {% endif %}
+        <th style="width: {{ '15%' if is_foreign else '16%' }};">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in doc.items %}
+      <tr>
+        <td>{{ row.account }}</td>
+        <td>{{ row.description }}</td>
+        <td class="vcr-center">{{ doc.voucher_group }}</td>
+        <td class="vcr-center">{{ row.item_status or "-" }}</td>
+        {% if is_foreign %}
+          <td class="vcr-num">
+            {% if row.amount_currency %}
+              {{ frappe.format_value(row.amount_currency, {"fieldtype": "Float", "precision": 2}) }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+        {% endif %}
+        <td class="vcr-num">{{ row.get_formatted("amount_idr") }}</td>
+      </tr>
+      {% endfor %}
+      <tr>
+        <td colspan="{{ 5 if is_foreign else 4 }}" style="text-align: right; font-weight: 700;">
+          Total Requested :
+        </td>
+        <td class="vcr-num">{{ doc.get_formatted("total_idr") }}</td>
+      </tr>
+      <tr>
+        <td colspan="{{ 5 if is_foreign else 4 }}" style="text-align: right; font-weight: 700;">
+          Total Approved :
+        </td>
+        <td class="vcr-num" style="font-weight: 700;">{{ doc.get_formatted("total_allocated_idr") }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="vcr-bottom">
+    <tr>
+      <td style="width: 72%; vertical-align: top; padding-right: 14px;">
+        <table class="vcr-sign-box">
+          <tr>
+            <td>Managing Director</td>
+            <td>Division Manager</td>
+            <td>
+              <div>Applicant</div>
+              <div class="vcr-sign-name">{{ doc.request_by_name or doc.request_by or "" }}</div>
+            </td>
+          </tr>
+          <tr>
+            <td>Finance</td>
+            <td>
+              <div>Accounting</div>
+              <div class="vcr-sign-name">{{ approved_by_name or doc.approved_by or "" }}</div>
+            </td>
+            <td>Recorded By</td>
+          </tr>
+        </table>
+      </td>
+      <td style="width: 28%; vertical-align: top;">
+        <table class="vcr-received">
+          <tr>
+            <td style="vertical-align: top;">
+              <div style="text-align: center; margin-bottom: 12px;">Received</div>
+              <div style="white-space: nowrap;">Cheque No...........................</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="vertical-align: bottom; text-align: center;">
+              Nama &amp; Date
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>

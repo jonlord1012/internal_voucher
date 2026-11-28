@@ -148,6 +148,7 @@ function load_voucher_settings(frm) {
 }
 
 function configure_role_and_state_ui(frm) {
+  frm.toggle_display("signature_box", false);
   const is_approver =
     frappe.user_roles.includes("Internal Voucher Approver") ||
     frappe.user_roles.includes("System Manager") ||

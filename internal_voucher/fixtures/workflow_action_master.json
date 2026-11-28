@@ -1,0 +1,27 @@
+[
+  {
+    "doctype": "Workflow Action Master",
+    "name": "Submit for Approval",
+    "workflow_action_name": "Submit for Approval"
+  },
+  {
+    "doctype": "Workflow Action Master",
+    "name": "Approve",
+    "workflow_action_name": "Approve"
+  },
+  {
+    "doctype": "Workflow Action Master",
+    "name": "Mark Pending",
+    "workflow_action_name": "Mark Pending"
+  },
+  {
+    "doctype": "Workflow Action Master",
+    "name": "Deny",
+    "workflow_action_name": "Deny"
+  },
+  {
+    "doctype": "Workflow Action Master",
+    "name": "Cancel",
+    "workflow_action_name": "Cancel"
+  }
+]

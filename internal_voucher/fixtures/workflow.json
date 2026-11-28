@@ -1,0 +1,120 @@
+[
+  {
+    "doctype": "Workflow",
+    "document_type": "Internal Voucher",
+    "is_active": 1,
+    "name": "Internal Voucher Approval",
+    "override_status": 0,
+    "send_email_alert": 0,
+    "states": [
+      {
+        "allow_edit": "Internal Voucher Requester",
+        "doc_status": "0",
+        "is_optional_state": 0,
+        "state": "Draft",
+        "update_field": "",
+        "update_value": ""
+      },
+      {
+        "allow_edit": "Internal Voucher Approver",
+        "doc_status": "0",
+        "is_optional_state": 0,
+        "state": "Waiting Approval",
+        "update_field": "",
+        "update_value": ""
+      },
+      {
+        "allow_edit": "Internal Voucher Approver",
+        "doc_status": "0",
+        "is_optional_state": 0,
+        "state": "Pending",
+        "update_field": "",
+        "update_value": ""
+      },
+      {
+        "allow_edit": "Internal Voucher Approver",
+        "doc_status": "1",
+        "is_optional_state": 0,
+        "state": "Approved",
+        "update_field": "",
+        "update_value": ""
+      },
+      {
+        "allow_edit": "System Manager",
+        "doc_status": "0",
+        "is_optional_state": 0,
+        "state": "Denied",
+        "update_field": "",
+        "update_value": ""
+      },
+      {
+        "allow_edit": "Internal Voucher Approver",
+        "doc_status": "2",
+        "is_optional_state": 0,
+        "state": "Canceled",
+        "update_field": "",
+        "update_value": ""
+      }
+    ],
+    "transitions": [
+      {
+        "action": "Submit for Approval",
+        "allow_self_approval": 1,
+        "allowed": "Internal Voucher Requester",
+        "condition": "",
+        "next_state": "Waiting Approval",
+        "state": "Draft"
+      },
+      {
+        "action": "Approve",
+        "allow_self_approval": 1,
+        "allowed": "Internal Voucher Approver",
+        "condition": "",
+        "next_state": "Approved",
+        "state": "Waiting Approval"
+      },
+      {
+        "action": "Mark Pending",
+        "allow_self_approval": 1,
+        "allowed": "Internal Voucher Approver",
+        "condition": "",
+        "next_state": "Pending",
+        "state": "Waiting Approval"
+      },
+      {
+        "action": "Deny",
+        "allow_self_approval": 1,
+        "allowed": "Internal Voucher Approver",
+        "condition": "",
+        "next_state": "Denied",
+        "state": "Waiting Approval"
+      },
+      {
+        "action": "Approve",
+        "allow_self_approval": 1,
+        "allowed": "Internal Voucher Approver",
+        "condition": "",
+        "next_state": "Approved",
+        "state": "Pending"
+      },
+      {
+        "action": "Deny",
+        "allow_self_approval": 1,
+        "allowed": "Internal Voucher Approver",
+        "condition": "",
+        "next_state": "Denied",
+        "state": "Pending"
+      },
+      {
+        "action": "Cancel",
+        "allow_self_approval": 1,
+        "allowed": "Internal Voucher Approver",
+        "condition": "",
+        "next_state": "Canceled",
+        "state": "Approved"
+      }
+    ],
+    "workflow_name": "Internal Voucher Approval",
+    "workflow_state_field": "workflow_state"
+  }
+]

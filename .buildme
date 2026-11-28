@@ -1,0 +1,25 @@
+Build a complete, production-ready custom Frappe/ERPNext v16 app named `internal_voucher` (Module: `Internal Voucher`) based on the attached 4-page UI & field mockup (`Internal Voucher Settings`, `UserForm`, `Accounting Form`) and these exact business rules:
+
+1. **DocTypes & Naming:**
+   - **`Internal Voucher Settings`** (Regular DocType, one record per Department / User Group): Defines `Department / User Group`, `Default Approval Group`, `Default Request Account` (e.g., `11602001 - Advanced to Officer`), child table of `Allowed Expense/Debit Accounts` (filtered from CoA), and child table of `Allowed Against/Credit Accounts` (filtered from CoA).
+   - **`Internal Voucher`** (Submittable Transaction DocType): Used for `Advance`, `Payment`, `Reimburse`, and `Claim` requests. Header fields include `Purpose`, `Request By` (auto-filled with current user), `Voucher Group` & naming series (`VR-.{voucher_group}.-.YYYY.-.#####`) fetched from the user's Department/Group in `Internal Voucher Settings`, `Description`, `Request Date`, `Needed Date`, `Currency` (linked to enabled ERPNext Currency, default `IDR`), `Exchange Rate` (`Kurs`), `Is Urgent` checkbox, `Approved By` (visible/auto-filled on approval), `Total (IDR)`, and `Total Allocated (IDR)`.
+   - **`Internal Voucher Item`** (Child Table): Includes `Account` (filtered dynamically by `Internal Voucher Settings` -> Allowed Expense/Debit Accounts), `Description`, `Amount Currency` (optional for IDR), `Amount IDR` (calculated as `Amount Currency * parent.exchange_rate` when `Amount Currency > 0`, or direct IDR input), `Attachment` (restricted via Python validation to `.jpg, .jpeg, .png, .pdf, .docx, .xlsx, .txt`), `Item Status` (`Approved` / `Rejected`), and `Against Account` (filtered by `Allowed Against/Credit Accounts` visible/editable only by `Internal Voucher Approver`).
+
+2. **Roles & Permissions:**
+   - Create two custom roles via fixtures:
+     - **`Internal Voucher Requester`** (assignable to all end users/operators/admins): Can create, edit, attach files, toggle `Is Urgent`, and delete own `Draft` vouchers.
+     - **`Internal Voucher Approver`** (assignable to specific finance/approval users): Can view requests in `Waiting Approval`/`Pending`, approve/reject individual rows, assign `Against Account` per row, and finalize approval.
+
+3. **Workflow & Document Lifecycle (Standard Frappe Workflow):**
+   - States: `Draft` (`docstatus=0`) -> `Waiting Approval` (`docstatus=0`, locked for `Internal Voucher Requester`, editable by `Internal Voucher Approver`) -> `Pending` (`docstatus=0`) -> `Approved` (`docstatus=1`) / `Denied` (`docstatus=0`, locked/read-only via Workflow) / `Canceled` (`docstatus=2`, only from `Approved`).
+   - Show an `Is Urgent` highlight indicator in List View.
+
+4. **Automated Journal Entry on Approval:**
+   - When `Internal Voucher Approver` transitions the document to **`Approved` (`docstatus=1`)**, auto-fill `Approved By`, recalculate `Total Allocated (IDR)` from approved rows, and automatically generate & link a **`Journal Entry`** (visible in the `Connections` tab) ONLY for child rows where `Item Status == "Approved"`.
+   - Debit each approved row's `Account` for `Amount IDR` and credit its row-level `Against Account` (falling back to `Default Request Account` if blank). Make auto-submitting the generated `Journal Entry` configurable via a checkbox in `Internal Voucher Settings` (default checked).
+
+5. **v16 Navigation & Print Format:**
+   - Configure `add_to_app_screen` in `hooks.py` and include a public **`Workspace`** (`Internal Voucher`) exported as a fixture with shortcuts to `Internal Voucher` and `Internal Voucher Settings`.
+   - Include a customizable Jinja/HTML **Print Format** (`Internal Voucher Standard`) showing header details, `URGENT` badge when checked, approved/rejected item table, totals, and signature blocks (`Requested By` & `Approved By`).
+
+Deliver the complete directory tree, `hooks.py`, DocType JSON schemas, Python controllers, Client Scripts, Workflow/Role/Workspace fixtures, Jinja Print Format, and exact `bench` installation commands.

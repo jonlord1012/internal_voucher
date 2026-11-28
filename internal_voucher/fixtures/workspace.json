@@ -1,0 +1,81 @@
+[
+  {
+    "app": "internal_voucher",
+    "charts": [],
+    "content": "[{\"id\":\"iv_hdr_1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Internal Voucher Shortcuts</b></span>\",\"col\":12}},{\"id\":\"iv_sc_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Internal Voucher\",\"col\":4}},{\"id\":\"iv_sc_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Internal Voucher Settings\",\"col\":4}},{\"id\":\"iv_spc_1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"iv_card_1\",\"type\":\"card\",\"data\":{\"card_name\":\"Internal Voucher & Accounting\",\"col\":6}}]",
+    "custom_blocks": [],
+    "doctype": "Workspace",
+    "hide_custom": 0,
+    "icon": "accounting",
+    "is_hidden": 0,
+    "label": "Internal Voucher",
+    "links": [
+      {
+        "hidden": 0,
+        "is_query_report": 0,
+        "label": "Internal Voucher & Accounting",
+        "link_count": 3,
+        "onboard": 0,
+        "type": "Card Break"
+      },
+      {
+        "dependencies": "",
+        "hidden": 0,
+        "is_query_report": 0,
+        "label": "Internal Voucher",
+        "link_count": 0,
+        "link_to": "Internal Voucher",
+        "link_type": "DocType",
+        "onboard": 0,
+        "type": "Link"
+      },
+      {
+        "dependencies": "",
+        "hidden": 0,
+        "is_query_report": 0,
+        "label": "Internal Voucher Settings",
+        "link_count": 0,
+        "link_to": "Internal Voucher Settings",
+        "link_type": "DocType",
+        "onboard": 0,
+        "type": "Link"
+      },
+      {
+        "dependencies": "",
+        "hidden": 0,
+        "is_query_report": 0,
+        "label": "Journal Entry",
+        "link_count": 0,
+        "link_to": "Journal Entry",
+        "link_type": "DocType",
+        "onboard": 0,
+        "type": "Link"
+      }
+    ],
+    "module": "Internal Voucher",
+    "name": "Internal Voucher",
+    "number_cards": [],
+    "parent_page": "",
+    "public": 1,
+    "quick_lists": [],
+    "roles": [],
+    "sequence_id": 25.0,
+    "shortcuts": [
+      {
+        "color": "Blue",
+        "doc_view": "List",
+        "label": "Internal Voucher",
+        "link_to": "Internal Voucher",
+        "type": "DocType"
+      },
+      {
+        "color": "Grey",
+        "doc_view": "List",
+        "label": "Internal Voucher Settings",
+        "link_to": "Internal Voucher Settings",
+        "type": "DocType"
+      }
+    ],
+    "title": "Internal Voucher"
+  }
+]

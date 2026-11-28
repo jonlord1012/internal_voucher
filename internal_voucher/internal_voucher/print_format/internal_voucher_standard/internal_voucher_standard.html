@@ -1,0 +1,220 @@
+<style>
+  .iv-container {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 12px;
+    color: #1f2937;
+  }
+  .iv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .iv-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .iv-subtitle {
+    font-size: 12px;
+    color: #4b5563;
+    margin-top: 2px;
+  }
+  .iv-urgent-badge {
+    display: inline-block;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+  }
+  .iv-meta-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+  }
+  .iv-meta-grid td {
+    padding: 4px 8px;
+    vertical-align: top;
+  }
+  .iv-meta-label {
+    font-weight: 600;
+    color: #374151;
+    width: 18%;
+  }
+  .iv-meta-val {
+    width: 32%;
+  }
+  .iv-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+  }
+  .iv-items-table th,
+  .iv-items-table td {
+    border: 1px solid #d1d5db;
+    padding: 6px 8px;
+  }
+  .iv-items-table th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+    text-align: left;
+  }
+  .iv-num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .iv-status-approved {
+    color: #065f46;
+    font-weight: 600;
+  }
+  .iv-status-rejected {
+    color: #991b1b;
+    font-weight: 600;
+  }
+  .iv-totals-box {
+    width: 45%;
+    margin-left: auto;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+  .iv-totals-box td {
+    padding: 5px 8px;
+    border: 1px solid #d1d5db;
+  }
+  .iv-signatures {
+    width: 100%;
+    margin-top: 36px;
+    border-collapse: collapse;
+  }
+  .iv-signatures td {
+    width: 50%;
+    text-align: center;
+    padding: 8px 20px;
+  }
+  .iv-sign-line {
+    margin-top: 52px;
+    border-top: 1px solid #374151;
+    padding-top: 4px;
+    font-weight: 600;
+  }
+</style>
+
+<div class="iv-container">
+  <div class="iv-header">
+    <div>
+      <h2 class="iv-title">
+        INTERNAL VOUCHER {% if doc.is_urgent %}
+        <span class="iv-urgent-badge">URGENT</span>
+        {% endif %}
+      </h2>
+      <div class="iv-subtitle">{{ doc.company }}</div>
+    </div>
+    <div style="text-align: right">
+      <div><strong>No:</strong> {{ doc.name }}</div>
+      <div><strong>Status:</strong> {{ doc.workflow_state or "Draft" }}</div>
+    </div>
+  </div>
+
+  <table class="iv-meta-grid">
+    <tr>
+      <td class="iv-meta-label">Purpose</td>
+      <td class="iv-meta-val">{{ doc.purpose }}</td>
+      <td class="iv-meta-label">Request Date</td>
+      <td class="iv-meta-val">{{ doc.get_formatted("request_date") }}</td>
+    </tr>
+    <tr>
+      <td class="iv-meta-label">Voucher Group</td>
+      <td class="iv-meta-val">{{ doc.voucher_group }}</td>
+      <td class="iv-meta-label">Needed Date</td>
+      <td class="iv-meta-val">{{ doc.get_formatted("needed_date") }}</td>
+    </tr>
+    <tr>
+      <td class="iv-meta-label">Requested By</td>
+      <td class="iv-meta-val">{{ doc.request_by_name or doc.request_by }}</td>
+      <td class="iv-meta-label">Currency / Kurs</td>
+      <td class="iv-meta-val">
+        {{ doc.currency }} ({{ doc.get_formatted("exchange_rate") }})
+      </td>
+    </tr>
+    <tr>
+      <td class="iv-meta-label">Description</td>
+      <td class="iv-meta-val" colspan="3">{{ doc.description }}</td>
+    </tr>
+  </table>
+
+  <table class="iv-items-table">
+    <thead>
+      <tr>
+        <th style="width: 5%">No</th>
+        <th style="width: 24%">Account</th>
+        <th style="width: 31%">Description</th>
+        <th style="width: 13%" class="iv-num">Amount ({{ doc.currency }})</th>
+        <th style="width: 15%" class="iv-num">Amount (IDR)</th>
+        <th style="width: 12%">Item Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in doc.items %}
+      <tr>
+        <td>{{ row.idx }}</td>
+        <td>{{ row.account }}</td>
+        <td>{{ row.description }}</td>
+        <td class="iv-num">
+          {% if row.amount_currency %} {{
+          frappe.format_value(row.amount_currency, {"fieldtype": "Float",
+          "precision": 2}) }} {% else %} - {% endif %}
+        </td>
+        <td class="iv-num">{{ row.get_formatted("amount_idr") }}</td>
+        <td>
+          {% if row.item_status == "Approved" %}
+          <span class="iv-status-approved">Approved</span>
+          {% elif row.item_status == "Rejected" %}
+          <span class="iv-status-rejected">Rejected</span>
+          {% else %} - {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <table class="iv-totals-box">
+    <tr>
+      <td><strong>Total Requested (IDR)</strong></td>
+      <td class="iv-num">
+        <strong>{{ doc.get_formatted("total_idr") }}</strong>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Total Allocated / Approved (IDR)</strong></td>
+      <td class="iv-num">
+        <strong>{{ doc.get_formatted("total_allocated_idr") }}</strong>
+      </td>
+    </tr>
+  </table>
+
+  {% set approved_by_name = frappe.db.get_value("User", doc.approved_by,
+  "full_name") if doc.approved_by else "" %}
+  <table class="iv-signatures">
+    <tr>
+      <td>
+        <div>Requested By,</div>
+        <div class="iv-sign-line">
+          {{ doc.request_by_name or doc.request_by }}
+        </div>
+      </td>
+      <td>
+        <div>Approved By,</div>
+        <div class="iv-sign-line">
+          {{ approved_by_name or doc.approved_by or "________________________"
+          }}
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>

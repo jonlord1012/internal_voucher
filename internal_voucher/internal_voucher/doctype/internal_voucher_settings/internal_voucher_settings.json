@@ -1,0 +1,142 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:user_group",
+  "creation": "2026-11-28 09:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "detail_tab",
+    "user_defaults_section",
+    "user_group",
+    "voucher_group",
+    "company",
+    "column_break_defaults",
+    "default_approval_group",
+    "auto_submit_journal_entry",
+    "accounts_tab",
+    "default_request_account",
+    "allowed_expense_accounts",
+    "allowed_against_accounts"
+  ],
+  "fields": [
+    {
+      "fieldname": "detail_tab",
+      "fieldtype": "Tab Break",
+      "label": "Detail"
+    },
+    {
+      "fieldname": "user_defaults_section",
+      "fieldtype": "Section Break",
+      "label": "Users Defaults"
+    },
+    {
+      "fieldname": "user_group",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Department / User Group",
+      "options": "User Group",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "description": "Prefix token used in voucher naming series (VR-.{voucher_group}.-.YYYY.-.#####). Auto-derived from User Group by stripping 'VR-' if left blank.",
+      "fieldname": "voucher_group",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Voucher Group",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_defaults",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "default_approval_group",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Default Approval Group",
+      "options": "User Group"
+    },
+    {
+      "default": "1",
+      "fieldname": "auto_submit_journal_entry",
+      "fieldtype": "Check",
+      "label": "Auto-Submit Journal Entry on Approval"
+    },
+    {
+      "fieldname": "accounts_tab",
+      "fieldtype": "Tab Break",
+      "label": "Accounts"
+    },
+    {
+      "fieldname": "default_request_account",
+      "fieldtype": "Link",
+      "label": "Default Request Account",
+      "options": "Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "allowed_expense_accounts",
+      "fieldtype": "Table",
+      "label": "Allowed Expense / Debit Accounts",
+      "options": "Internal Voucher Allowed Account"
+    },
+    {
+      "fieldname": "allowed_against_accounts",
+      "fieldtype": "Table",
+      "label": "Allowed Against / Credit Accounts",
+      "options": "Internal Voucher Allowed Account"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2026-11-28 09:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Internal Voucher",
+  "name": "Internal Voucher Settings",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Internal Voucher Approver",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Internal Voucher Requester"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

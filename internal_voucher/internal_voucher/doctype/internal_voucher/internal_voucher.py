@@ -182,7 +182,8 @@ class InternalVoucher(Document):
             frappe.throw(_("Row #{0}: Attachment is required.").format(row.idx))
 
         file_path = row.attachment.strip().split("?")[0]
-        _, ext = os.path.splitext(file_path)
+       # _, ext = os.path.splitext(file_path)
+        ext = os.path.splitext(file_path)[1]
         if ext.lower() not in ALLOWED_ATTACHMENT_EXTENSIONS:
             frappe.throw(
                 _(

@@ -12,7 +12,7 @@ add_to_apps_screen = [
         "logo": "/assets/internal_voucher/images/logo_light.svg",
         "title": app_title,
         # "route": "/desk/internal-voucher",
-        "route": "/app/internal-voucher",
+        "route": "/app/internal-voucher-re",
         "has_permission": "internal_voucher.api.check_app_permission",
     }
 ]
@@ -61,6 +61,6 @@ fixtures = [
     },
     {
         "dt": "Workspace",
-        "filters": [["name", "in", ["Internal Voucher"]]],
+        "filters": [["name", "in", ["Internal Voucher RE"]]],
     },
 ]

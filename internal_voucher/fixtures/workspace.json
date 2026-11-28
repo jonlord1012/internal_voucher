@@ -8,7 +8,7 @@
     "hide_custom": 0,
     "icon": "accounting",
     "is_hidden": 0,
-    "label": "Internal Voucher",
+    "label": "Internal Voucher RE",
     "links": [
       {
         "hidden": 0,
@@ -53,7 +53,7 @@
       }
     ],
     "module": "Internal Voucher",
-    "name": "Internal Voucher",
+    "name": "Internal Voucher RE",
     "number_cards": [],
     "parent_page": "",
     "public": 1,
@@ -76,6 +76,7 @@
         "type": "DocType"
       }
     ],
-    "title": "Internal Voucher"
+    "title": "Internal Voucher RE",
+    "type": "Workspace"
   }
 ]
